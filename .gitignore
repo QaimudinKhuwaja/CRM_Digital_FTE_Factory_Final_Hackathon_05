@@ -126,3 +126,8 @@ frontend-nextjs/.next/
 frontend-nextjs/node_modules/
 frontend-nextjs/.env.local
 frontend-nextjs/.env.production.local
+
+# =============================================================================
+# Local Git Mirror (backup repository)
+# =============================================================================
+CRM_Digital_FTE_Factory_Final_Hackathon_5.git/
