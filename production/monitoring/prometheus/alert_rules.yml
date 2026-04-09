@@ -1,0 +1,92 @@
+# Prometheus Alert Rules for Customer Success FTE
+
+groups:
+  - name: fte-alert-rules
+    rules:
+      # API Health Alert
+      - alert: APIHighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: critical
+          service: fte-api
+        annotations:
+          summary: "High API error rate detected"
+          description: "API is returning {{ $value }} 5xx errors per second"
+
+      # Response Time Alert
+      - alert: APISlowResponses
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 3
+        for: 5m
+        labels:
+          severity: warning
+          service: fte-api
+        annotations:
+          summary: "Slow API responses detected"
+          description: "95th percentile response time is {{ $value }}s"
+
+      # Database Connection Alert
+      - alert: DatabaseDown
+        expr: pg_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: postgresql
+        annotations:
+          summary: "PostgreSQL database is down"
+          description: "Database connection failed for more than 1 minute"
+
+      # Kafka Consumer Lag Alert
+      - alert: KafkaConsumerLag
+        expr: kafka_consumer_group_lag > 1000
+        for: 5m
+        labels:
+          severity: warning
+          service: kafka
+        annotations:
+          summary: "High Kafka consumer lag detected"
+          description: "Consumer lag is {{ $value }} messages"
+
+      # Agent Error Rate Alert
+      - alert: AgentHighErrorRate
+        expr: rate(agent_errors_total[5m]) > 0.05
+        for: 3m
+        labels:
+          severity: critical
+          service: fte-agent
+        annotations:
+          summary: "High agent error rate"
+          description: "Agent error rate is {{ $value }} errors per second"
+
+      # High Escalation Rate Alert
+      - alert: HighEscalationRate
+        expr: rate(ticket_escalations_total[1h]) > 0.25
+        for: 15m
+        labels:
+          severity: warning
+          service: fte-agent
+        annotations:
+          summary: "High ticket escalation rate"
+          description: "Escalation rate is {{ $value }} per hour"
+
+      # Disk Space Alert
+      - alert: DiskSpaceLow
+        expr: node_filesystem_avail_bytes / node_filesystem_size_bytes < 0.1
+        for: 10m
+        labels:
+          severity: warning
+          service: infrastructure
+        annotations:
+          summary: "Low disk space"
+          description: "Disk space is below 10% on {{ $labels.mountpoint }}"
+
+      # Memory Usage Alert
+      - alert: HighMemoryUsage
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.15
+        for: 5m
+        labels:
+          severity: warning
+          service: infrastructure
+        annotations:
+          summary: "High memory usage"
+          description: "Available memory is below 15%"

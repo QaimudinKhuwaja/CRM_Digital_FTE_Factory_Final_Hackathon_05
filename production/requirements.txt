@@ -1,0 +1,69 @@
+# Customer Success FTE - Production Dependencies
+# Hackathon 5 - Specialization Phase
+# Updated for Google Gemini API
+
+# =============================================================================
+# Core Agent Framework - Google Gemini
+# =============================================================================
+google-generativeai>=0.4.0      # Google Gemini API client
+google-ai-generativelanguage>=0.4.0  # Google AI Language API
+grpcio-status>=1.62.0           # gRPC status codes for Gemini
+
+# =============================================================================
+# API Layer
+# =============================================================================
+fastapi>=0.109.0                # FastAPI for REST API and webhooks
+uvicorn[standard]>=0.27.0       # ASGI server for FastAPI
+python-multipart>=0.0.6         # Form data parsing for webhooks
+
+# =============================================================================
+# Database
+# =============================================================================
+asyncpg>=0.29.0                 # Async PostgreSQL driver
+psycopg2-binary>=2.9.9          # PostgreSQL adapter (for migrations)
+pgvector>=0.2.4                 # Vector similarity search for knowledge base
+alembic>=1.13.0                 # Database migrations
+
+# =============================================================================
+# Message Queue / Event Streaming
+# =============================================================================
+aiokafka>=0.9.0                 # Async Kafka client
+kafka-python>=2.0.2             # Kafka Python client
+
+# =============================================================================
+# Channel Integrations
+# =============================================================================
+# Gmail
+google-api-python-client>=2.118.0    # Gmail API
+google-auth-httplib2>=0.2.0          # Gmail API authentication
+google-auth-oauthlib>=1.2.0          # OAuth for Gmail
+
+# WhatsApp (via Twilio)
+twilio>=8.11.0                       # Twilio WhatsApp API
+
+# =============================================================================
+# Monitoring
+# =============================================================================
+prometheus-client>=0.19.0       # Prometheus metrics export
+structlog>=24.1.0               # Structured logging
+
+# =============================================================================
+# Testing
+# =============================================================================
+pytest>=7.4.0                   # Test framework
+pytest-asyncio>=0.23.0          # Async test support
+pytest-cov>=4.1.0               # Coverage reporting
+locust>=2.20.0                  # Load testing
+httpx>=0.26.0                   # Test client for FastAPI
+
+# =============================================================================
+# Development
+# =============================================================================
+black>=24.1.0                   # Code formatting
+ruff>=0.1.14                    # Linting
+mypy>=1.8.0                     # Type checking
+
+# =============================================================================
+# Containerization
+# =============================================================================
+# (No Python packages - Docker and kubectl are system dependencies)
