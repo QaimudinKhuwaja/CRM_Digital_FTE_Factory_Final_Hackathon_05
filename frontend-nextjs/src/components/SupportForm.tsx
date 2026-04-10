@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { Send, Bot, CheckCircle, Loader2, Mail, MessageCircle, Globe, AlertCircle } from 'lucide-react'
+import { Send, Bot, CheckCircle, Loader2, Mail, MessageCircle, Globe, AlertCircle, Sparkles } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { submitTicket } from '@/lib/api'
 
@@ -115,17 +115,17 @@ export default function SupportForm() {
       const response = await submitTicket(formData)
       setTicketId(response.ticket_id)
       setAgentResponse(response.response || 'Your request has been processed successfully.')
-      
+
       // Simulate typing delay for better UX
       setTimeout(() => {
         setShowTypingIndicator(false)
         setIsSubmitted(true)
-        toast.success('✅ Ticket submitted successfully!', {
+        toast.success('Ticket submitted successfully!', {
           duration: 4000,
           position: 'top-right'
         })
       }, 1500)
-      
+
     } catch (error) {
       setShowTypingIndicator(false)
       console.error('Error submitting ticket:', error)
@@ -174,53 +174,58 @@ export default function SupportForm() {
 
   if (isSubmitted) {
     return (
-      <div className="bg-white py-16">
+      <div className="bg-surface-950 py-16 min-h-screen">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12 animate-fade-in">
+          <div className="bg-surface-900 border border-surface-700/50 rounded-2xl shadow-2xl p-8 md:p-12 animate-fade-in">
             {/* Success Header */}
             <div className="text-center mb-8">
-              <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 animate-fade-scale">
-                <CheckCircle className="w-12 h-12 text-green-600" />
+              <div className="relative inline-block">
+                <div className="w-20 h-20 bg-success-500/10 border border-success-500/20 rounded-full flex items-center justify-center mx-auto mb-6 animate-fade-scale">
+                  <CheckCircle className="w-12 h-12 text-success-400" />
+                </div>
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-success-500 rounded-full animate-ping opacity-75" />
               </div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-4">
+              <h1 className="text-3xl font-bold text-gray-100 mb-4">
                 Request Processed Successfully!
               </h1>
-              <p className="text-xl text-gray-600">
-                Our AI assistant has processed your request and provided a response below.
+              <p className="text-lg text-gray-400 max-w-md mx-auto">
+                Our AI assistant has analyzed your request and provided a response below.
               </p>
             </div>
 
             {/* Ticket Info */}
-            <div className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl p-6 mb-8 card-interactive">
-              <div className="grid md:grid-cols-3 gap-4">
+            <div className="bg-surface-800/50 border border-surface-700/50 rounded-xl p-6 mb-8">
+              <div className="grid md:grid-cols-3 gap-6">
                 <div>
-                  <p className="text-gray-600 text-sm mb-1">Ticket ID</p>
-                  <p className="text-lg font-bold text-gray-900 font-mono">{ticketId}</p>
+                  <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Ticket ID</p>
+                  <p className="text-sm font-mono font-bold text-brand-400">{ticketId}</p>
                 </div>
                 <div>
-                  <p className="text-gray-600 text-sm mb-1">Status</p>
-                  <p className="text-lg font-semibold text-green-600">✓ Resolved</p>
+                  <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Status</p>
+                  <p className="text-sm font-semibold text-success-400 flex items-center gap-1.5">
+                    <CheckCircle className="w-4 h-4" /> Resolved
+                  </p>
                 </div>
                 <div>
-                  <p className="text-gray-600 text-sm mb-1">Response Time</p>
-                  <p className="text-lg font-semibold text-gray-900">Immediate</p>
+                  <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Response Time</p>
+                  <p className="text-sm font-semibold text-gray-200">Immediate</p>
                 </div>
               </div>
             </div>
 
             {/* Agent Response */}
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
+            <div className="bg-brand-500/5 border border-brand-500/20 rounded-xl p-6 mb-8">
               <div className="flex items-center space-x-3 mb-4">
-                <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-blue-600" />
+                <div className="w-10 h-10 bg-brand-500/20 border border-brand-500/30 rounded-full flex items-center justify-center">
+                  <Bot className="w-5 h-5 text-brand-400" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-900">AI Assistant Response</h3>
-                  <p className="text-sm text-gray-600">Generated by our AI support agent</p>
+                  <h3 className="font-semibold text-gray-200">AI Assistant Response</h3>
+                  <p className="text-xs text-gray-500">Generated by our AI support agent</p>
                 </div>
               </div>
-              <div className="bg-white rounded-lg p-6 shadow-sm">
-                <p className="text-gray-800 whitespace-pre-wrap leading-relaxed">
+              <div className="bg-surface-800/50 border border-surface-700/50 rounded-lg p-6">
+                <p className="text-gray-300 whitespace-pre-wrap leading-relaxed text-sm">
                   {agentResponse}
                 </p>
               </div>
@@ -230,7 +235,7 @@ export default function SupportForm() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href={`/track?id=${ticketId}`}
-                className="button-transition inline-flex items-center justify-center px-6 py-3 bg-primary-600 text-white rounded-lg font-semibold ripple"
+                className="button-primary inline-flex items-center justify-center px-6 py-3 ripple"
               >
                 Track Your Ticket
               </a>
@@ -248,7 +253,7 @@ export default function SupportForm() {
                     channel: 'web_form'
                   })
                 }}
-                className="button-transition inline-flex items-center justify-center px-6 py-3 bg-gray-100 text-gray-700 rounded-lg font-semibold hover:bg-gray-200 ripple"
+                className="button-secondary inline-flex items-center justify-center px-6 py-3 ripple"
               >
                 Submit Another Request
               </button>
@@ -260,19 +265,19 @@ export default function SupportForm() {
   }
 
   return (
-    <div className="bg-white py-12 page-transition">
+    <div className="bg-surface-950 py-12 page-transition min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Form */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 card-interactive">
+            <div className="bg-surface-900 border border-surface-700/50 rounded-2xl shadow-2xl p-6 md:p-8">
               <div className="flex items-center space-x-3 mb-6">
-                <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center">
-                  <Bot className="w-6 h-6 text-primary-600" />
+                <div className="w-12 h-12 bg-brand-500/10 border border-brand-500/20 rounded-xl flex items-center justify-center">
+                  <Sparkles className="w-6 h-6 text-brand-400" />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold text-gray-900">Submit Support Request</h1>
-                  <p className="text-gray-600">Get help from our AI assistant within seconds</p>
+                  <h1 className="text-2xl font-bold text-gray-100">Submit Support Request</h1>
+                  <p className="text-sm text-gray-400">AI-powered assistance, instant responses</p>
                 </div>
               </div>
 
@@ -280,7 +285,7 @@ export default function SupportForm() {
                 {/* Name and Email */}
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
                       Your Name *
                     </label>
                     <input
@@ -288,20 +293,20 @@ export default function SupportForm() {
                       id="name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className={`input-enhanced w-full px-4 py-3 border rounded-lg ${
-                        errors.name ? 'border-red-500 bg-red-50' : 'border-gray-300'
+                      className={`input-base w-full px-4 py-3 text-sm ${
+                        errors.name ? 'border-error-500/50 bg-error-500/5' : ''
                       }`}
                       placeholder="John Doe"
                     />
                     {errors.name && (
-                      <p className="mt-1 text-sm text-red-600 flex items-center">
-                        <AlertCircle className="w-4 h-4 mr-1" />
+                      <p className="mt-2 text-xs text-error-400 flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5" />
                         {errors.name}
                       </p>
                     )}
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
                       Email Address *
                     </label>
                     <input
@@ -309,14 +314,14 @@ export default function SupportForm() {
                       id="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className={`input-enhanced w-full px-4 py-3 border rounded-lg ${
-                        errors.email ? 'border-red-500 bg-red-50' : 'border-gray-300'
+                      className={`input-base w-full px-4 py-3 text-sm ${
+                        errors.email ? 'border-error-500/50 bg-error-500/5' : ''
                       }`}
                       placeholder="john@example.com"
                     />
                     {errors.email && (
-                      <p className="mt-1 text-sm text-red-600 flex items-center">
-                        <AlertCircle className="w-4 h-4 mr-1" />
+                      <p className="mt-2 text-xs text-error-400 flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5" />
                         {errors.email}
                       </p>
                     )}
@@ -325,7 +330,7 @@ export default function SupportForm() {
 
                 {/* Subject */}
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-2">
                     Subject *
                   </label>
                   <input
@@ -333,14 +338,14 @@ export default function SupportForm() {
                     id="subject"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className={`input-enhanced w-full px-4 py-3 border rounded-lg ${
-                      errors.subject ? 'border-red-500 bg-red-50' : 'border-gray-300'
+                    className={`input-base w-full px-4 py-3 text-sm ${
+                      errors.subject ? 'border-error-500/50 bg-error-500/5' : ''
                     }`}
                     placeholder="Brief summary of your issue"
                   />
                   {errors.subject && (
-                    <p className="mt-1 text-sm text-red-600 flex items-center">
-                      <AlertCircle className="w-4 h-4 mr-1" />
+                    <p className="mt-2 text-xs text-error-400 flex items-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5" />
                       {errors.subject}
                     </p>
                   )}
@@ -349,41 +354,41 @@ export default function SupportForm() {
                 {/* Category and Priority */}
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="category" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="category" className="block text-sm font-medium text-gray-300 mb-2">
                       Category *
                     </label>
                     <select
                       id="category"
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className={`input-enhanced w-full px-4 py-3 border rounded-lg ${
-                        errors.category ? 'border-red-500 bg-red-50' : 'border-gray-300'
+                      className={`input-base w-full px-4 py-3 text-sm appearance-none cursor-pointer ${
+                        errors.category ? 'border-error-500/50 bg-error-500/5' : ''
                       }`}
                     >
-                      <option value="">Select a category...</option>
+                      <option value="" className="bg-surface-800">Select a category...</option>
                       {CATEGORIES.map(cat => (
-                        <option key={cat.value} value={cat.value}>{cat.label}</option>
+                        <option key={cat.value} value={cat.value} className="bg-surface-800">{cat.label}</option>
                       ))}
                     </select>
                     {errors.category && (
-                      <p className="mt-1 text-sm text-red-600 flex items-center">
-                        <AlertCircle className="w-4 h-4 mr-1" />
+                      <p className="mt-2 text-xs text-error-400 flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5" />
                         {errors.category}
                       </p>
                     )}
                   </div>
                   <div>
-                    <label htmlFor="priority" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="priority" className="block text-sm font-medium text-gray-300 mb-2">
                       Priority
                     </label>
                     <select
                       id="priority"
                       value={formData.priority}
                       onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
-                      className="input-enhanced w-full px-4 py-3 border border-gray-300 rounded-lg"
+                      className="input-base w-full px-4 py-3 text-sm appearance-none cursor-pointer"
                     >
                       {PRIORITIES.map(p => (
-                        <option key={p.value} value={p.value}>{p.label}</option>
+                        <option key={p.value} value={p.value} className="bg-surface-800">{p.label}</option>
                       ))}
                     </select>
                   </div>
@@ -391,7 +396,7 @@ export default function SupportForm() {
 
                 {/* Message */}
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
                     Your Message *
                   </label>
                   <textarea
@@ -399,21 +404,21 @@ export default function SupportForm() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={6}
-                    className={`input-enhanced w-full px-4 py-3 border rounded-lg resize-none ${
-                      errors.message ? 'border-red-500 bg-red-50' : 'border-gray-300'
+                    className={`input-base w-full px-4 py-3 text-sm resize-none ${
+                      errors.message ? 'border-error-500/50 bg-error-500/5' : ''
                     }`}
                     placeholder="Please describe your issue in detail..."
                   />
                   <div className="flex justify-between items-center mt-2">
                     {errors.message ? (
-                      <p className="text-sm text-red-600 flex items-center">
-                        <AlertCircle className="w-4 h-4 mr-1" />
+                      <p className="text-xs text-error-400 flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5" />
                         {errors.message}
                       </p>
                     ) : (
-                      <p className="text-sm text-gray-500">Minimum 10 characters</p>
+                      <p className="text-xs text-gray-500">Minimum 10 characters</p>
                     )}
-                    <p className={`text-sm ${formData.message.length < 10 ? 'text-red-600' : 'text-gray-500'}`}>
+                    <p className={`text-xs ${formData.message.length < 10 ? 'text-error-400' : 'text-gray-500'}`}>
                       {formData.message.length} characters
                     </p>
                   </div>
@@ -421,7 +426,7 @@ export default function SupportForm() {
 
                 {/* Channel Selection */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-3">
+                  <label className="block text-sm font-medium text-gray-300 mb-3">
                     Preferred Contact Method
                   </label>
                   <div className="grid grid-cols-3 gap-3">
@@ -457,16 +462,16 @@ export default function SupportForm() {
 
                 {/* Typing Indicator */}
                 {showTypingIndicator && (
-                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 animate-fade-scale">
+                  <div className="bg-brand-500/5 border border-brand-500/20 rounded-xl p-4 animate-fade-scale">
                     <div className="flex items-center space-x-3">
                       <div className="flex space-x-1">
-                        <div className="w-2 h-2 bg-primary-600 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                        <div className="w-2 h-2 bg-primary-600 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                        <div className="w-2 h-2 bg-primary-600 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                        <div className="w-2 h-2 bg-brand-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                        <div className="w-2 h-2 bg-brand-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                        <div className="w-2 h-2 bg-brand-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
                       </div>
-                      <span className="text-sm text-gray-700 font-medium">Agent is analyzing your request...</span>
+                      <span className="text-sm text-gray-300 font-medium">AI is analyzing your request...</span>
                     </div>
-                    <p className="text-xs text-gray-600 mt-2 ml-11">
+                    <p className="text-xs text-gray-500 mt-2 ml-11">
                       Searching knowledge base and generating response
                     </p>
                   </div>
@@ -476,16 +481,16 @@ export default function SupportForm() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="button-transition w-full bg-primary-600 text-white py-4 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center ripple"
+                  className="button-primary w-full py-4 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center ripple text-sm"
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                       Processing your request...
                     </>
                   ) : (
                     <>
-                      <Send className="w-5 h-5 mr-2" />
+                      <Send className="w-4 h-4 mr-2" />
                       Submit Support Request
                     </>
                   )}
@@ -497,21 +502,22 @@ export default function SupportForm() {
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Quick Help */}
-            <div className="bg-white rounded-2xl shadow-xl p-6 card-interactive">
+            <div className="bg-surface-900 border border-surface-700/50 rounded-2xl shadow-xl p-6">
               <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-primary-600" />
+                <div className="w-8 h-8 bg-brand-500/10 border border-brand-500/20 rounded-lg flex items-center justify-center">
+                  <Bot className="w-4 h-4 text-brand-400" />
                 </div>
-                <h3 className="font-bold text-gray-900">Quick Examples</h3>
+                <h3 className="font-semibold text-gray-200">Quick Examples</h3>
               </div>
               <ul className="space-y-2">
                 {Object.entries(EXAMPLES).map(([key, example]) => (
                   <li key={key}>
                     <button
                       onClick={() => fillExample(key as keyof typeof EXAMPLES)}
-                      className="text-left w-full p-3 rounded-lg hover:bg-primary-50 hover:text-primary-700 transition-all text-sm text-gray-700 button-transition"
+                      className="text-left w-full p-3 rounded-lg hover:bg-surface-800/50 hover:text-gray-200 transition-all text-sm text-gray-400 border border-transparent hover:border-surface-700/50"
                     >
-                      {example.subject}
+                      <p className="font-medium text-gray-300">{example.subject}</p>
+                      <p className="text-xs text-gray-500 mt-1 truncate">{example.message}</p>
                     </button>
                   </li>
                 ))}
@@ -519,33 +525,33 @@ export default function SupportForm() {
             </div>
 
             {/* Status Card */}
-            <div className="bg-gradient-success rounded-2xl shadow-xl p-6 text-white card-interactive">
-              <div className="flex items-center space-x-3 mb-4">
+            <div className="relative overflow-hidden bg-gradient-to-br from-success-500/10 to-success-600/5 border border-success-500/20 rounded-2xl shadow-xl p-6">
+              <div className="flex items-center space-x-3 mb-3">
                 <div className="relative">
-                  <div className="w-3 h-3 bg-white rounded-full"></div>
-                  <div className="absolute inset-0 w-3 h-3 bg-white rounded-full animate-pulse-ring"></div>
+                  <div className="w-3 h-3 bg-success-400 rounded-full"></div>
+                  <div className="absolute inset-0 w-3 h-3 bg-success-400 rounded-full animate-ping opacity-75"></div>
                 </div>
-                <span className="font-semibold">AI Online</span>
+                <span className="font-semibold text-success-300">AI Online</span>
               </div>
-              <p className="text-green-100 text-sm">
+              <p className="text-success-400/70 text-sm">
                 Average response time: &lt;30 seconds
               </p>
             </div>
 
             {/* Contact Info */}
-            <div className="bg-white rounded-2xl shadow-xl p-6 card-interactive">
-              <h3 className="font-bold text-gray-900 mb-4">Other Contact Options</h3>
-              <ul className="space-y-3 text-sm text-gray-600">
-                <li className="flex items-center space-x-3 hover:text-primary-600 transition-colors">
-                  <Mail className="w-4 h-4 text-primary-600" />
+            <div className="bg-surface-900 border border-surface-700/50 rounded-2xl shadow-xl p-6">
+              <h3 className="font-semibold text-gray-200 mb-4">Other Contact Options</h3>
+              <ul className="space-y-3 text-sm">
+                <li className="flex items-center space-x-3 text-gray-400 hover:text-brand-400 transition-colors group">
+                  <Mail className="w-4 h-4 text-gray-500 group-hover:text-brand-400" />
                   <span>support@techcorp-api.com</span>
                 </li>
-                <li className="flex items-center space-x-3 hover:text-green-600 transition-colors">
-                  <MessageCircle className="w-4 h-4 text-green-600" />
+                <li className="flex items-center space-x-3 text-gray-400 hover:text-success-400 transition-colors group">
+                  <MessageCircle className="w-4 h-4 text-gray-500 group-hover:text-success-400" />
                   <span>+1 (415) 555-0123</span>
                 </li>
-                <li className="flex items-center space-x-3">
-                  <CheckCircle className="w-4 h-4 text-blue-600" />
+                <li className="flex items-center space-x-3 text-success-400">
+                  <CheckCircle className="w-4 h-4" />
                   <span>24/7 AI Support Available</span>
                 </li>
               </ul>
@@ -569,10 +575,10 @@ function ChannelOption({ id, name, value, icon: Icon, label, selected, onChange 
   return (
     <label
       htmlFor={id}
-      className={`relative flex flex-col items-center p-4 rounded-lg border-2 cursor-pointer transition-all duration-300 ${
+      className={`relative flex flex-col items-center p-4 rounded-xl border-2 cursor-pointer transition-all duration-300 ${
         selected === value
-          ? 'border-primary-600 bg-primary-50 shadow-md scale-105'
-          : 'border-gray-200 hover:border-gray-300 hover:scale-102'
+          ? 'border-brand-500/50 bg-brand-500/10 shadow-lg shadow-brand-500/10 scale-105'
+          : 'border-surface-700/50 bg-surface-800/30 hover:border-surface-600/50 hover:bg-surface-800/50 hover:scale-[1.02]'
       }`}
     >
       <input
@@ -584,10 +590,15 @@ function ChannelOption({ id, name, value, icon: Icon, label, selected, onChange 
         onChange={(e) => onChange(e.target.value)}
         className="sr-only"
       />
-      <Icon className={`w-6 h-6 mb-2 transition-colors ${selected === value ? 'text-primary-600' : 'text-gray-400'}`} />
-      <span className={`text-sm font-medium transition-colors ${selected === value ? 'text-primary-600' : 'text-gray-600'}`}>
+      <Icon className={`w-6 h-6 mb-2 transition-colors ${selected === value ? 'text-brand-400' : 'text-gray-500'}`} />
+      <span className={`text-sm font-medium transition-colors ${selected === value ? 'text-brand-300' : 'text-gray-400'}`}>
         {label}
       </span>
+      {selected === value && (
+        <div className="absolute -top-1 -right-1 w-5 h-5 bg-brand-500 rounded-full flex items-center justify-center border-2 border-surface-900">
+          <CheckCircle className="w-3 h-3 text-white" />
+        </div>
+      )}
     </label>
   )
 }
